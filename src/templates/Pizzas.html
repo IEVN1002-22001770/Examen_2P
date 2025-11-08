@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+{% from "macros.html" import render_field %}
+
+{% block content %}
+<form method="POST" action="/pizzas" style="background-color:#91add1; padding:15px;">
+
+  <div class="form-section">
+    <table style="width:100%;">
+      <tr>
+        <td><strong>Nombre:</strong> {{ form.nombre }}</td>
+        <td><strong>Dirección:</strong> {{ form.direccion }}</td>
+        <td><strong>Teléfono:</strong> {{ form.telefono }}</td>
+      </tr>
+    </table>
+
+    <table style="width:100%; margin-top:10px;">
+      <tr>
+        <td style="width:30%;">
+          <fieldset>
+            <legend>Tamaño de Pizza</legend>
+            {% for subfield in form.tamano %}
+              <div>{{ subfield() }} {{ subfield.label.text }}</div>
+            {% endfor %}
+          </fieldset>
+        </td>
+
+        <td style="width:30%;">
+          <fieldset>
+            <legend>Ingredientes</legend>
+            {% for subfield in form.ingredientes %}
+              <div>{{ subfield() }} {{ subfield.label.text }}</div>
+            {% endfor %}
+          </fieldset>
+        </td>
+
+        <td style="text-align:center; vertical-align:top;">
+          <legend>Número de Pizzas:</legend>
+          {{ form.cantidad }}<br><br>
+          <button name="botonAgregar" value="agregar" class="">Agregar</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+
+  <div class="form-section">
+    <table style="width:100%;">
+      <tr>
+        <td style="width:70%; vertical-align:top; padding-right:20px;">
+          <table class="table table-bordered" style="background-color:#ffffff;">
+            <thead>
+              <tr>
+                <th>Tamaño</th>
+                <th>Ingredientes</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in pizzasTempo %}
+              <tr>
+                <td>{{ p.tamano }}</td>
+                <td>{{ p.ingredientes }}</td>
+                <td>{{ p.cantidad }}</td>
+                <td>${{ p.subtotal }}</td>
+              </tr>
+              {% endfor %}
+              {% if not pizzasTempo %}
+              <tr><td colspan="4" style="text-align:center;">*</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+
+          <div style="text-align:center;">
+            <button name="botonQuitar" value="quitar" class="">Quitar</button>
+            <button name="botonTerminar" value="terminar" class="">Terminar</button>
+          </div>
+        </td>
+
+        <td style="width:30%; vertical-align:top;">
+          <h5>Ventas del dia</h5>
+
+          {% if ventasTempo %}
+            {% for v in ventasTempo %}
+              <div><b>{{ v.nombre }} total ${{ v.total }}</b> </div>
+            {% endfor %}
+            <hr>
+            <p><b>Total del día:</b> ${{ ventasTempo | sum(attribute='total') }}</p>
+          {% else %}
+            <p><i>No hay ventas registradas hoy.</i></p>
+          {% endif %}
+
+          <a href="/ventas" class="btn btn-secondary btn-sm mt-2">Ventas totales por dia</a>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  {% if mensaje %}
+  <div style="background-color:#dff0d8; padding:10px; text-align:center;">
+    <b>{{ mensaje }}</b>
+  </div>
+  {% endif %}
+</form>
+{% endblock %}

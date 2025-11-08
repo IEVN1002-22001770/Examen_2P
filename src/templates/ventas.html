@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 style="text-align:center;">Ventas del dia</h2>
+<table class="table table-striped">
+        <tr>
+            <th>Nombre</th>
+            <th>Direccion</th>
+            <th>Telefono</th>
+            <th>Fecha</th>
+            <th>Total</th>
+        </tr>
+    
+    <tbody>
+
+        {% for v in ventas %}
+        <tr>
+            <td>{{ v.nombre }}</td>
+            <td>{{ v.direccion }}</td>
+            <td>{{ v.telefono }}</td>
+            <td>{{ v.fecha }}</td>
+            <td>{{ v.total }}</td>
+        </tr>
+        {% endfor %}
+        
+    </tbody>
+</table>
+
+
+{% if ventas|length == 0 %}
+<p><b>No hay ventas</b></p>
+{% endif %}
+{% endblock %}
